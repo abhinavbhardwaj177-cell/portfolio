@@ -184,22 +184,6 @@ body.fine.moved .cd,body.fine.moved .cr{opacity:1}
 .social svg{width:24px;height:24px;fill:currentColor}
 .btn-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
 
-/* featured projects: sticky stack */
-.stack{display:grid;gap:34px;margin-top:44px}
-.proj{position:sticky;top:110px;height:clamp(420px,72vh,640px)}
-.proj-in{position:relative;height:100%;border-radius:var(--r);overflow:hidden;background:var(--g,#111);transform-origin:50% 0;will-change:transform}
-.proj-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.proj:hover .proj-in img{transform:scale(1.04)}
-.proj-in .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.72))}
-.proj-in .add{position:absolute;left:20px;top:18px;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.75);border:1.5px dashed rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;display:flex;gap:8px;align-items:center}
-.proj-in .add svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
-.proj-c{position:absolute;inset:auto 0 0 0;padding:clamp(24px,5vw,64px) clamp(20px,5vw,60px);text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;gap:14px}
-.cat{display:inline-block;background:#5e67e6;color:#fff;border-radius:999px;padding:4px 14px;font-size:.88rem;font-weight:500}
-.proj-c h3{font-size:clamp(2.2rem,5vw,4.2rem);line-height:.95}
-.proj-c p{margin:0;max-width:62ch;font-size:clamp(.92rem,1.2vw,1.02rem);opacity:.92}
-.kpis{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px}
-.kpis span{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px;font-size:.85rem}
-.kpis b{font-family:var(--head);font-size:1.15rem;margin-right:6px;letter-spacing:.01em}
 .center{display:flex;justify-content:center;margin-top:44px}
 
 /* journey: 3D card ring */
@@ -265,6 +249,7 @@ body.fine.moved .cd,body.fine.moved .cr{opacity:1}
 .app{position:absolute;width:var(--ts);margin:calc(var(--ts)/-2) 0 0 calc(var(--ts)/-2);text-align:center;transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .4s,left .7s cubic-bezier(.3,1.3,.5,1),top .7s cubic-bezier(.3,1.3,.5,1);animation:bob 4s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.4s)}
 @keyframes bob{to{translate:0 -9px}}
 .app b svg{width:100%;height:100%;display:block}
+.app b img{width:66%;height:66%;object-fit:contain;display:block}
 .app b{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:24%;overflow:hidden;font-family:var(--head);font-weight:700;font-size:calc(var(--ts)*.36);color:#fff;background:var(--c);box-shadow:0 10px 24px rgba(0,0,0,.18),inset 0 0 0 1.5px rgba(255,255,255,.2);transition:transform .25s}
 .app span{display:block;margin-top:6px;font-size:.68rem;font-weight:600;line-height:1.15}
 .app:hover b{transform:scale(1.2) rotate(-6deg)}
@@ -361,7 +346,6 @@ footer{background:#5e67e6;color:#fff;position:relative;z-index:1;padding-block:3
   .h-sub{text-align:center;margin:.8em auto 0}
   .hi-c{width:84px;height:84px;left:-34px;bottom:-34px}
   .hi-in>span{font-size:1.8rem}
-  .proj{top:90px}
   .grid3{grid-template-columns:1fr}
   form{grid-template-columns:1fr}
   .f-top{grid-template-columns:1fr}
@@ -406,13 +390,12 @@ footer{background:#5e67e6;color:#fff;position:relative;z-index:1;padding-block:3
     <nav class="n-full" aria-label="Primary">
       <a class="nl" href="#top"><span class="roll"><span>Home</span></span></a>
       <a class="nl" href="#about"><span class="roll"><span>About</span></span></a>
-      <a class="nl" href="#work"><span class="roll"><span>Projects</span></span></a>
       <a class="nl" href="#journey"><span class="roll"><span>Journey</span></span></a>
       <a class="n-contact" href="#contact"><span class="roll"><span>Contact</span></span></a>
       <button class="n-menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span><i></i><i></i></span></button>
     </nav>
   </div>
-  <div class="drop" id="drop"><a href="#top">Home</a><a href="#about">About</a><a href="#work">Projects</a><a href="#journey">Journey</a><a href="#tools">Toolkit</a><a href="#contact">Contact</a></div>
+  <div class="drop" id="drop"><a href="#top">Home</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#tools">Toolkit</a><a href="#contact">Contact</a></div>
 </header>
 
 <!-- flip card: travels hero → services (flips to the back) → about (flips to the front again) -->
@@ -481,14 +464,6 @@ footer{background:#5e67e6;color:#fff;position:relative;z-index:1;padding-block:3
     </div>
     <div class="t3"><div class="t3-in" id="slot2"></div></div>
   </div>
-</section>
-
-<!-- ===================== PROJECTS ===================== -->
-<section class="sec wrap" id="work">
-  <h2 data-rv>Featured projects</h2>
-  <p class="lead" data-rv>These projects reflect how I work: sharp research, measured campaigns and content that earns attention.</p>
-  <div class="stack" id="stack"></div>
-  <div class="center"><a class="ob" href="#journey" data-mag><span class="roll"><span>See my journey</span></span></a></div>
 </section>
 
 <!-- ===================== JOURNEY (card carousel) ===================== -->
@@ -595,28 +570,21 @@ footer{background:#5e67e6;color:#fff;position:relative;z-index:1;padding-block:3
 var ME={email:'rimjhimrajput10@gmail.com',resume:'resume.pdf',
   social:{linkedin:'https://linkedin.com/in/rimjhimrana',instagram:'#'}};   // paste your profile URLs
 // Photos: put the file path in quotes, e.g. hero:'photos/portrait.jpg'. Leave '' for an empty slot.
-var PHOTOS={avatar:'',hero:'',services:'',about:'',contact:''};
+var PHOTOS={avatar:'',hero:'Main.jpg',services:'Main.jpg',about:'Main.jpg',contact:'Drone%20Verse%20Conference%20Presentation.png'};
 var SERVICES=[
  {t:'Performance marketing',items:['Meta Ads campaigns and bid optimisation','Audience segmentation','Cost-per-lead and ROAS tracking','A/B testing ad creatives','Lead generation and CRM-based lead workflows','Reporting: dashboards, trackers and progress reports']},
  {t:'Organic & social growth',items:['Organic LinkedIn and Instagram growth','Social media content calendars','Community-led growth campaigns','Onboarding touchpoints that help new users activate']},
  {t:'Content & copy',items:['Copywriting for ads, posts and websites','Scriptwriting','Performance creatives made in-house','Video editing and design with DaVinci Resolve, After Effects, Photoshop and Canva']},
  {t:'PR & positioning',items:['PR content and media outreach','Website copy, design and positioning','Brand positioning','Competitive analysis','Event promotions']}
 ];
-// cover: '' shows a coloured placeholder; later set e.g. 'photos/droneverse.jpg'
-var PROJECTS=[
- {cat:'Organic growth',t:'Droneverse, from zero',p:'I built the marketing function at Droneverse Aviation from zero. In under six months, with organic content alone, LinkedIn grew from 3.5K to 10K followers and Instagram from 1.2K to 5K.',k:[['+185%','LinkedIn'],['+316%','Instagram'],['Organic','content only']],cover:'',g:'linear-gradient(135deg,#0d0f2b,#2b2f7a 45%,#5e67e6 75%,#2ee6c5)'},
- {cat:'Performance marketing',t:'Cheaper leads on Meta Ads',p:'At Droneverse, I ran Meta Ads with audience segmentation, creative A/B tests and bid optimisation. Cost-per-lead fell from ₹45 to ₹18, and ₹24K of ad spend brought in 1,300+ qualified leads.',k:[['−60%','cost per lead'],['1,300+','leads'],['3.3X','ROAS']],cover:'',g:'linear-gradient(160deg,#2a0d1a,#7a1f45 45%,#ff3d81 80%,#ffd23f)'},
- {cat:'Community',t:'Project Navjeevan',p:'As Sub-Head of Project Navjeevan at CDF Gargi, I led marketing and outreach for 10+ small businesses.',k:[['10+','small businesses'],['Sub-Head','my role']],cover:'',g:'linear-gradient(140deg,#1d1030,#4a237a 45%,#a259ff 75%,#ff7a59)'},
- {cat:'Research',t:'5+ competitors, one repositioning',p:'At Tripple One Solution, I analysed 5+ market players. My findings informed a campaign repositioning that lifted engagement by about 20%.',k:[['5+','market players'],['~20%','engagement']],cover:'',g:'linear-gradient(150deg,#071a1f,#0f4a52 45%,#1b8f8a 75%,#3aa0ff)'}
-];
-// img: '' shows a placeholder; later set e.g. 'photos/clarity.jpg'
+// img: '' shows a placeholder; later set e.g. 'photos/clarity.jpg'. fit:'contain' shows the whole image (for certificates)
 var CAREER=[
- {t:'Droneverse Aviation',r:'Senior Executive - Marketing',d:'Sep 2025 – Sep 2026',p:'Built the marketing function from zero: Meta Ads, organic social, in-house creatives and PR, the website, CRM lead workflows and reporting.',big:'3.3X',sm:'ROAS on Meta Ads',img:''},
- {t:'Quale Infotech',r:'Business Analyst',d:'Jun – Sep 2025',p:'Worked on AI-driven automation projects. Gathered stakeholder requirements, analysed workflows and found process improvements.',big:'AI',sm:'automation projects',img:''},
- {t:'Clarity App',r:'Marketing & Operations Intern',d:'Apr – Jun 2025',p:'Improved early-user activation by optimising onboarding touchpoints, then ran community-led campaigns that increased retention for new sign-ups.',big:'Retention',sm:'up for new sign-ups',img:''},
- {t:'Tripple One Solution',r:'Marketing Intern',d:'Mar – Apr 2025',p:'Analysed 5+ market players. My findings informed a campaign repositioning.',big:'~20%',sm:'engagement lift',img:''},
- {t:'Gargi College, DU',r:'B.Sc. Physical Science with Chemistry',d:'2022 – 2025',p:'Social Media Manager for Zenith Association (Gargi College), and PR Head at CDF Gargi: communications, media outreach and event promotions.',big:'PR',sm:'Head, CDF Gargi',img:''},
- {t:'CDF Gargi',r:'Sub-Head, Project Navjeevan',d:'College',p:'Led marketing and outreach for 10+ small businesses.',big:'10+',sm:'small businesses',img:''}
+ {t:'Droneverse Aviation',r:'Senior Executive - Marketing',d:'Sep 2025 – Sep 2026',p:'Built the marketing function from zero: Meta Ads, organic social, in-house creatives and PR, the website, CRM lead workflows and reporting.',big:'3.3X',sm:'ROAS on Meta Ads',img:'Droneverse.jpeg'},
+ {t:'Quale Infotech',r:'Business Analyst',d:'Jun – Sep 2025',p:'Worked on AI-driven automation projects. Gathered stakeholder requirements, analysed workflows and found process improvements.',big:'AI',sm:'automation projects',img:'Quale%20Infotech.jpeg'},
+ {t:'Clarity App',r:'Marketing & Operations Intern',d:'Apr – Jun 2025',p:'Improved early-user activation by optimising onboarding touchpoints, then ran community-led campaigns that increased retention for new sign-ups.',big:'Retention',sm:'up for new sign-ups',img:'clarity-cropped.jpeg'},
+ {t:'Tripple One Solution',r:'Marketing Intern',d:'Mar – Apr 2025',p:'Analysed 5+ market players. My findings informed a campaign repositioning.',big:'~20%',sm:'engagement lift',img:'Tripple%20one.png',fit:'contain'},
+ {t:'Gargi College, DU',r:'B.Sc. Physical Science with Chemistry',d:'2022 – 2025',p:'Social Media Manager for Zenith Association (Gargi College), and PR Head at CDF Gargi: communications, media outreach and event promotions.',big:'PR',sm:'Head, CDF Gargi',img:'College.jpeg'},
+ {t:'CDF Gargi',r:'Sub-Head, Project Navjeevan',d:'College',p:'Led marketing and outreach for 10+ small businesses.',big:'10+',sm:'small businesses',img:'CDF.jpeg'}
 ];
 var RESULTS=[
  {type:'q',tag:'Organic growth',p:'In under six months, with organic content alone, LinkedIn grew from 3.5K to 10K followers and Instagram from 1.2K to 5K.',who:'Droneverse Aviation',role:'Senior Executive - Marketing',ini:'D',c:'#5e67e6'},
@@ -632,25 +600,25 @@ var CERTS=[
  ['Leadership','Sub-Head, Project Navjeevan','CDF Gargi. Led marketing and outreach for 10+ small businesses.'],
  ['Leadership','Social Media Manager','Zenith Association (Gargi College)']
 ];
+// [name, logo markup, tile background]; logo files live in logos/
 var TOOLS=[
- ['Meta Ads Manager','<svg viewBox="0 0 48 48"><path d="M24 24c-3-5-6-9-10-9s-6 4-6 9 2 9 6 9 7-4 10-9 6-9 10-9 6 4 6 9-2 9-6 9-7-4-10-9z" transform="translate(0 0)" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/></svg>','linear-gradient(135deg,#0866ff,#12c2ff)'],
- ['Google Ads','<svg viewBox="0 0 48 48"><rect x="19" y="6" width="10" height="28" rx="5" transform="rotate(-30 24 24)" fill="#fbbc04"/><rect x="19" y="10" width="10" height="28" rx="5" transform="rotate(30 24 24) translate(10 0)" fill="#4285f4"/><circle cx="13" cy="35" r="5.5" fill="#34a853"/></svg>','#fff'],
- ['Google Analytics','<svg viewBox="0 0 48 48"><text x="24" y="31" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="20" fill="#e37400">GA</text></svg>','#fff'],
- ['Instagram Analytics','<svg viewBox="0 0 48 48"><text x="24" y="31" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="20" fill="#fff">IG</text></svg>','linear-gradient(135deg,#f58529,#dd2a7b 55%,#8134af)'],
- ['Canva','<svg viewBox="0 0 48 48"><text x="24" y="30" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="13.5" fill="#fff">Canva</text></svg>','linear-gradient(135deg,#00c4cc,#7d2ae8)'],
- ['Photoshop','<svg viewBox="0 0 48 48"><text x="24" y="31" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="21" fill="#31a8ff">Ps</text></svg>','#001e36'],
- ['After Effects','<svg viewBox="0 0 48 48"><text x="24" y="31" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="21" fill="#9999ff">Ae</text></svg>','#00005b'],
- ['DaVinci Resolve','<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="none" stroke="#6b6b78" stroke-width="2"/><circle cx="24" cy="16" r="6" fill="#ff5a4f"/><circle cx="17" cy="29" r="6" fill="#3ddc84"/><circle cx="31" cy="29" r="6" fill="#4aa3ff"/></svg>','#23232a'],
- ['Excel','<svg viewBox="0 0 48 48"><path d="M9 8h16v32H9z" fill="#185c37"/><path d="M13 16l8 16M21 16l-8 16" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><rect x="28" y="12" width="12" height="5" rx="1" fill="#fff" opacity=".9"/><rect x="28" y="21" width="12" height="5" rx="1" fill="#fff" opacity=".75"/><rect x="28" y="30" width="12" height="5" rx="1" fill="#fff" opacity=".6"/></svg>','linear-gradient(135deg,#107c41,#33c481)'],
- ['PowerPoint','<svg viewBox="0 0 48 48"><text x="24" y="31" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24" fill="#fff">P</text></svg>','linear-gradient(135deg,#c43e1c,#ff8f6b)'],
- ['Notion','<svg viewBox="0 0 48 48"><text x="24" y="31" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="24" fill="#000">N</text></svg>','#fff'],
- ['Jira','<svg viewBox="0 0 48 48"><text x="24" y="31" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#fff">Jira</text></svg>','linear-gradient(135deg,#0052cc,#2684ff)']
+ ['Meta Ads Manager','<img src="logos/meta.svg" alt="">','#fff'],
+ ['Google Ads','<img src="logos/google-ads.svg" alt="">','#fff'],
+ ['Google Analytics','<img src="logos/google-analytics.svg" alt="">','#fff'],
+ ['Instagram Analytics','<img src="logos/instagram.svg" alt="">','#fff'],
+ ['Canva','<img src="logos/canva.svg" alt="">','#fff'],
+ ['Photoshop','<img src="logos/photoshop.svg" alt="">','#fff'],
+ ['After Effects','<img src="logos/after-effects.svg" alt="">','#fff'],
+ ['DaVinci Resolve','<img src="logos/davinci-resolve.svg" alt="">','#fff'],
+ ['Excel','<img src="logos/excel.svg" alt="">','#fff'],
+ ['PowerPoint','<img src="logos/powerpoint.svg" alt="">','#fff'],
+ ['Notion','<img src="logos/notion.svg" alt="">','#fff'],
+ ['Jira','<img src="logos/jira.svg" alt="">','#fff']
 ];
 var SKILLS=['Performance marketing','Meta Ads','Audience segmentation','CPL & ROAS tracking','A/B testing','Lead generation','Copywriting','Scriptwriting','Content calendars','Content strategy','Brand positioning','PR','Website positioning','Video editing','Reporting'];
 var FAQ=[
  ['What kind of marketing do you do?','Both paid and organic. On Meta Ads, I cut cost-per-lead by 60% with audience segmentation, creative A/B tests and bid optimisation. With organic content alone, I grew LinkedIn by 185% at Droneverse Aviation.'],
  ['What kind of team suits you best?','Early-stage teams with small budgets and big ambitions. At Droneverse Aviation, I built the marketing function from zero and learned to make every rupee count.'],
- ['Do you have a business background?','Yes. As a Business Analyst at Quale Infotech, I worked on AI-driven automation projects: gathering stakeholder requirements, analysing workflows and finding process improvements.'],
  ['Which tools do you work with?','Meta Ads Manager and Google Ads for campaigns; Google Analytics and Instagram Analytics for tracking; Canva, Photoshop, After Effects and DaVinci Resolve for creatives; and Excel, PowerPoint, Notion and Jira for reports and planning.'],
  ['Where did you study?','B.Sc. Physical Science with Chemistry at Gargi College, University of Delhi, from 2022 to 2025.'],
  ['How do we get started?','Fill in the form on this page or email me directly. I\'m happy to talk about roles, projects or simply what you\'re building.']
@@ -665,7 +633,7 @@ var NARR=[
  "These are the tools I reach for, and the skills and certificates behind them.",
  "In a crowd of good marketers, I want to be the one who makes people look. Let's build something worth noticing."
 ];
-var NARR_IDS=['top','about','journey','work','tools','contact'];
+var NARR_IDS=['top','about','journey','results','tools','contact'];
 </script>
 <script>
 (function(){
@@ -736,13 +704,6 @@ function accordion(el,items,openFirst){
 accordion($('#services-list'),SERVICES,true);
 accordion($('#faq-list'),FAQ.map(function(f){return {t:f[0],p:f[1]}}),false);
 
-// ---------- projects ----------
-$('#stack').innerHTML=PROJECTS.map(function(p){
-  return '<article class="proj"><div class="proj-in" style="--g:'+p.g+'">'+
-    (p.cover?'<img src="'+esc(p.cover)+'" alt="'+esc(p.t)+'">':'<span class="add">'+ICON+'Add project photo</span>')+
-    '<div class="shade"></div><div class="proj-c"><span class="cat">'+esc(p.cat)+'</span><h3>'+esc(p.t)+'</h3><p>'+esc(p.p)+'</p>'+
-    '<div class="kpis">'+p.k.map(function(k){return '<span><b>'+esc(k[0])+'</b>'+esc(k[1])+'</span>'}).join('')+'</div></div></div></article>'}).join('');
-
 // ---------- results grid ----------
 $('#results-grid').innerHTML=RESULTS.map(function(r,i){var dl=' data-rv data-tilt style="--dl:'+(i%3*.08)+'s"';
   if(r.type==='q')return '<div class="card"'+dl+'><span class="tg">'+esc(r.tag)+'</span><p>'+esc(r.p)+'</p><div class="who"><i style="--c:'+r.c+'">'+esc(r.ini)+'</i><div><b>'+esc(r.who)+'</b><span>'+esc(r.role)+'</span></div></div></div>';
@@ -795,7 +756,7 @@ function Ring(stage,ring,html,o){
 (function(){var st=$('#careerStage'),n=CAREER.length,cur=0,x0=null;
   var cards=CAREER.map(function(c){var d=document.createElement('article');d.className='jcard';
     d.innerHTML='<div class="jtx"><span class="date">'+esc(c.d)+'</span><h3>'+esc(c.t)+'</h3><div class="role">'+esc(c.r)+'</div><p>'+esc(c.p)+'</p><div class="big">'+esc(c.big)+'<small>'+esc(c.sm)+'</small></div><div class="jbar"><i></i></div></div>'+
-      '<div class="ph jph">'+(c.img?'<img src="'+esc(c.img)+'" alt="'+esc(c.t)+'">':'<span class="empty">'+ICON+'Add photo</span>')+'</div>';
+      '<div class="ph jph">'+(c.img?'<img src="'+esc(c.img)+'" alt="'+esc(c.t)+'"'+(c.fit?' style="object-fit:'+esc(c.fit)+'"':'')+'>':'<span class="empty">'+ICON+'Add photo</span>')+'</div>';
     st.appendChild(d);return d});
   function show(){cards.forEach(function(d,i){var o=((i-cur)%n+n+n/2)%n-n/2;
     d.style.setProperty('--o',o);d.classList.toggle('on',o===0);d.classList.toggle('far',Math.abs(o)>1);d.setAttribute('aria-hidden',o!==0)})}
@@ -865,7 +826,7 @@ function flyUpdate(vh){
   flyHi.style.opacity=i===0?Math.max(0,1-t*3):0;
 }
 
-// ---------- scroll-driven: nav collapse, flip card, stacking projects ----------
+// ---------- scroll-driven: nav collapse, flip card ----------
 var cards=$$('.proj-in'),ticking=false,tmx=0,tmy=0;
 addEventListener('pointermove',function(e){tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5;onScroll()},{passive:true});
 function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;var vh=innerHeight;
