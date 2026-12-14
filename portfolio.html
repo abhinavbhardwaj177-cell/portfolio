@@ -301,35 +301,24 @@ footer{background:#5e67e6;color:#fff;position:relative;z-index:1;padding-block:3
 .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:18px;font-size:.95rem}
 .f-bot a{text-decoration:underline;text-underline-offset:3px}
 
-/* bottom dock: theme switch + story player */
+/* bottom dock: theme switch */
 .dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 10px;border-radius:999px;
   background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.08)}
 .sw{width:42px;height:24px;border-radius:999px;background:#5e67e6;position:relative;flex:none}
 :root[data-theme="dark"] .sw{background:var(--acc)}
 .sw::after{content:"";position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .45s var(--ease)}
 :root[data-theme="dark"] .sw::after{transform:translateX(18px);background:var(--on-acc)}
-.play{height:36px;padding:0 16px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.capbox{position:absolute;left:50%;bottom:calc(100% + 12px);width:min(560px,calc(100vw - 32px));transform:translate(-50%,10px);opacity:0;pointer-events:none;
-  background:var(--ink);color:var(--on-ink);border-radius:18px;padding:14px 16px;transition:opacity .35s,transform .45s var(--ease);box-shadow:0 20px 40px rgba(0,0,0,.2)}
-.dock.show .capbox{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.cap{font-weight:500;font-size:.95rem;line-height:1.35;max-height:2.7em;overflow:hidden}
-.cap .cw{opacity:.4;transition:opacity .2s}.cap .cw.on{opacity:1}
-.cap-b{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
-.dots{display:flex;gap:6px}
-.dots button{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;opacity:.6}
-.dots button.on{background:currentColor;opacity:1}
-.voice{font-size:.78rem;font-weight:600;border:1px solid currentColor;border-radius:999px;padding:3px 10px;opacity:.8}
 
-/* responsive */
 @media (max-width:1000px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
   .two,.cs{grid-template-columns:1fr}
   .t3{order:-1}
   .stage{height:450px}
-  .jc{height:600px}
+  .jc{height:680px}
   .jcard{grid-template-columns:1fr;grid-template-rows:170px 1fr;gap:14px;padding:16px}
   .jph{order:-1}
   .jtx{padding:4px}
+  .jtx p{font-size:.94rem}
   .c-photo{max-width:280px}
 }
 @media (max-width:760px){
@@ -424,7 +413,7 @@ footer{background:#5e67e6;color:#fff;position:relative;z-index:1;padding-block:3
     <div class="h-photo" id="slot0"></div>
     <div class="h-right">
       <div class="h-word" data-letters>Marketer</div>
-      <p class="h-sub">I'm a marketer turning small budgets into big attention</p>
+      <p class="h-sub">A marketer who's creative by instinct and analytical by habit</p>
     </div>
   </div>
 </section>
@@ -458,8 +447,7 @@ footer{background:#5e67e6;color:#fff;position:relative;z-index:1;padding-block:3
       </div>
       <div class="social js-social" data-rv></div>
       <div class="btn-row" data-rv>
-        <button class="ob" id="storyBtn" data-mag><span class="roll"><span>My story</span></span></button>
-        <a class="ob js-resume" href="resume.pdf" target="_blank" rel="noopener" data-mag><span class="roll"><span>Resume ↗</span></span></a>
+        <a class="ob js-resume" href="Rimjhim%20Rana%20Resume.pdf" target="_blank" rel="noopener" data-mag><span class="roll"><span>Resume ↗</span></span></a>
       </div>
     </div>
     <div class="t3"><div class="t3-in" id="slot2"></div></div>
@@ -468,10 +456,8 @@ footer{background:#5e67e6;color:#fff;position:relative;z-index:1;padding-block:3
 
 <!-- ===================== JOURNEY (card carousel) ===================== -->
 <section class="sec wrap" id="journey">
-  <div class="two" style="align-items:end">
-    <div><h2 data-rv>The journey so far</h2></div>
-    <p class="lead" data-rv style="margin:0">Internships at Tripple One Solution and Clarity App, a business-analyst role at Quale Infotech, then Senior Executive - Marketing at Droneverse Aviation. Drag the cards, or use the arrows.</p>
-  </div>
+  <h2 data-rv>The journey so far</h2>
+  <p class="lead" data-rv style="max-width:none">It started at Gargi College. I kept saying yes to anything that let me communicate or make something, and ended up on the social media team, helping with college events. Projects with real people and small businesses showed me what marketing and building a brand actually involve. After college I became a Business Analyst, where I learned to break problems down, work with clients and developers, and think in processes. I liked it, but I missed creating things. Marketing is where I don't have to pick. I enjoy making a campaign or a creative, and I'm just as curious about what happens after it goes live: who responded, what worked and why. For me, creativity and analytics belong together.</p>
   <div class="jc" id="careerStage" aria-roledescription="carousel"></div>
   <div class="ctrl"><button id="cPrev" aria-label="Previous card" data-mag>&#8592;</button><button id="cNext" aria-label="Next card" data-mag>&#8594;</button></div>
 </section>
@@ -479,7 +465,7 @@ footer{background:#5e67e6;color:#fff;position:relative;z-index:1;padding-block:3
 <!-- ===================== RESULTS ===================== -->
 <section class="sec wrap" id="results">
   <h2 data-rv>Results that speak</h2>
-  <p class="lead" data-rv>Organic growth, paid campaigns that made every rupee work, and the moments I'm proudest of.</p>
+  <p class="lead" data-rv>A few results I'm proud of, and what was behind each one.</p>
   <div class="grid3" id="results-grid"></div>
 </section>
 
@@ -550,24 +536,19 @@ footer{background:#5e67e6;color:#fff;position:relative;z-index:1;padding-block:3
     </div>
     <div class="f-bot">
       <span>© <span id="yr"></span> Rimjhim Rana. All rights reserved.</span>
-      <a class="js-resume" href="resume.pdf" target="_blank" rel="noopener">Download resume</a>
+      <a class="js-resume" href="Rimjhim%20Rana%20Resume.pdf" target="_blank" rel="noopener">Download resume</a>
     </div>
   </div>
 </footer>
 
-<!-- bottom dock: theme switch + spoken story -->
-<div class="dock" id="dock" role="region" aria-label="Theme and story player">
-  <div class="capbox">
-    <div class="cap" id="cap">Press play. I will tell the story out loud.</div>
-    <div class="cap-b"><div class="dots" id="dots"></div><button class="voice" id="voiceBtn">Voice: on</button></div>
-  </div>
+<!-- bottom dock: theme switch -->
+<div class="dock" id="dock" role="region" aria-label="Theme">
   <button class="sw" id="themeBtn" aria-label="Toggle dark mode"></button>
-  <button class="play" id="pBtn"><span id="pIcon">&#9654;</span><span id="pTxt">Play my story</span></button>
 </div>
 
 <script>
 /* ==================== EDIT HERE ==================== */
-var ME={email:'rimjhimrajput10@gmail.com',resume:'resume.pdf',
+var ME={email:'rimjhimrajput10@gmail.com',resume:'Rimjhim%20Rana%20Resume.pdf',
   social:{linkedin:'https://linkedin.com/in/rimjhimrana',instagram:'#'}};   // paste your profile URLs
 // Photos: put the file path in quotes, e.g. hero:'photos/portrait.jpg'. Leave '' for an empty slot.
 var PHOTOS={avatar:'',hero:'Main.jpg',services:'Main.jpg',about:'Main.jpg',contact:'Drone%20Verse%20Conference%20Presentation.png'};
@@ -577,22 +558,22 @@ var SERVICES=[
  {t:'Content & copy',items:['Copywriting for ads, posts and websites','Scriptwriting','Performance creatives made in-house','Video editing and design with DaVinci Resolve, After Effects, Photoshop and Canva']},
  {t:'PR & positioning',items:['PR content and media outreach','Website copy, design and positioning','Brand positioning','Competitive analysis','Event promotions']}
 ];
-// img: '' shows a placeholder; later set e.g. 'photos/clarity.jpg'. fit:'contain' shows the whole image (for certificates)
+// img: '' shows a placeholder; later set e.g. 'photos/clarity.jpg'. fit:'contain' shows the whole image (for certificates); pos sets which part stays in frame
 var CAREER=[
- {t:'Droneverse Aviation',r:'Senior Executive - Marketing',d:'Sep 2025 – Sep 2026',p:'Built the marketing function from zero: Meta Ads, organic social, in-house creatives and PR, the website, CRM lead workflows and reporting.',big:'3.3X',sm:'ROAS on Meta Ads',img:'Droneverse.jpeg'},
- {t:'Quale Infotech',r:'Business Analyst',d:'Jun – Sep 2025',p:'Worked on AI-driven automation projects. Gathered stakeholder requirements, analysed workflows and found process improvements.',big:'AI',sm:'automation projects',img:'Quale%20Infotech.jpeg'},
+ {t:'Droneverse Aviation',r:'Senior Executive - Marketing',d:'Sep 2025 – Sep 2026',p:'I built the marketing function here from scratch: Meta Ads and social campaigns, creatives, PR, CRM and lead workflows, reporting, and website updates and SEO. My work on the website got me Employee of the Month.',big:'3.3X',sm:'ROAS on Meta Ads',img:'Droneverse.jpeg'},
+ {t:'Quale Infotech',r:'Business Analyst',d:'Jun – Sep 2025',p:'A client-facing role on AI automation projects for several clients. I gathered requirements, analysed workflows, put together PRDs and FRDs, worked with developers to turn them into deliverables, and presented progress to clients.',big:'AI',sm:'automation, across clients',img:'Quale%20Infotech.jpeg'},
  {t:'Clarity App',r:'Marketing & Operations Intern',d:'Apr – Jun 2025',p:'Improved early-user activation by optimising onboarding touchpoints, then ran community-led campaigns that increased retention for new sign-ups.',big:'Retention',sm:'up for new sign-ups',img:'clarity-cropped.jpeg'},
- {t:'Tripple One Solution',r:'Marketing Intern',d:'Mar – Apr 2025',p:'Analysed 5+ market players. My findings informed a campaign repositioning.',big:'~20%',sm:'engagement lift',img:'Tripple%20one.png',fit:'contain'},
- {t:'Gargi College, DU',r:'B.Sc. Physical Science with Chemistry',d:'2022 – 2025',p:'Social Media Manager for Zenith Association (Gargi College), and PR Head at CDF Gargi: communications, media outreach and event promotions.',big:'PR',sm:'Head, CDF Gargi',img:'College.jpeg'},
- {t:'CDF Gargi',r:'Sub-Head, Project Navjeevan',d:'College',p:'Led marketing and outreach for 10+ small businesses.',big:'10+',sm:'small businesses',img:'CDF.jpeg'}
+ {t:'Tripple One Solution',r:'Marketing Intern',d:'Mar – Apr 2025',p:'A one-month internship. I studied 5+ market players, which fed into a campaign repositioning, and made promotional content to help more people know the brand.',big:'~20%',sm:'engagement lift',img:'Tripple%20one.png',fit:'contain'},
+ {t:'Gargi College, DU',r:'B.Sc. Physical Science with Chemistry',d:'2022 – 2025',p:'Social Media Manager for Zenith Association (Gargi College), and PR Head at CDF Gargi: communications, media outreach and event promotions.',big:'PR',sm:'Head, CDF Gargi',img:'College.jpeg',pos:'50% 0%'},
+ {t:'CDF Gargi',r:'Project Navjeevan · Transpreneur Accelerator',d:'College',p:'As Sub-Head of Project Navjeevan, I led marketing and outreach for 10+ small businesses. Through CDF India\'s Transformation Career Progression Fellowship, five of us helped an LGBTQ+ entrepreneur grow their business: social media, a website, and stalls across Delhi markets and DU colleges.',big:'~60%',sm:'revenue growth for the entrepreneur',img:'CDF.jpeg'}
 ];
 var RESULTS=[
- {type:'q',tag:'Organic growth',p:'In under six months, with organic content alone, LinkedIn grew from 3.5K to 10K followers and Instagram from 1.2K to 5K.',who:'Droneverse Aviation',role:'Senior Executive - Marketing',ini:'D',c:'#5e67e6'},
- {type:'ac',lead:'Cost-per-lead on Meta Ads, cut from ₹45 to ₹18',num:'−60%',to:60,pre:'−',suf:'%',sub:'Cost per lead'},
- {type:'dk',lead:'1,300+ qualified leads from ₹24K of Meta Ads spend',num:'₹80K+',to:80,pre:'₹',suf:'K+',sub:'revenue contributed, a 3.3X ROAS',lines:true},
- {type:'ac',lead:'A study of 5+ market players that informed a campaign repositioning',num:'~20%',to:20,pre:'~',suf:'%',sub:'Engagement'},
- {type:'q',tag:'Onboarding',p:'Improved early-user activation through onboarding touchpoints, then ran community-led campaigns that increased retention for new sign-ups.',who:'Clarity App',role:'Marketing & Operations Intern',ini:'C',c:'#1b8f8a'},
- {type:'q',tag:'Outreach',p:'Led marketing and outreach for 10+ small businesses as Sub-Head of Project Navjeevan.',who:'CDF Gargi',role:'Sub-Head, Project Navjeevan',ini:'N',c:'#ff7a59'}
+ {type:'q',tag:'Organic growth',p:'In under six months, LinkedIn went from 3.5K to 10K followers and Instagram from 1.2K to 5K. None of it was paid. It came from showing up with content people wanted to follow.',who:'Droneverse Aviation',role:'Senior Executive - Marketing',ini:'D',c:'#5e67e6'},
+ {type:'ac',lead:'I kept testing audiences, creatives and bids on Meta Ads until a lead cost ₹18 instead of ₹45',num:'−60%',to:60,pre:'−',suf:'%',sub:'Cost per lead'},
+ {type:'dk',lead:'₹24K of ad spend brought in 1,300+ qualified leads',num:'₹80K+',to:80,pre:'₹',suf:'K+',sub:'in revenue from those leads, a 3.3X return',lines:true},
+ {type:'ac',lead:'Studying 5+ competitors showed us where a campaign needed a new angle',num:'~20%',to:20,pre:'~',suf:'%',sub:'More engagement after the change'},
+ {type:'q',tag:'Onboarding',p:'I looked at the first few steps new users went through and made them easier, so more people actually got started. Community campaigns after that helped more of them stay.',who:'Clarity App',role:'Marketing & Operations Intern',ini:'C',c:'#1b8f8a'},
+ {type:'q',tag:'Social impact',p:'Five of us worked with an LGBTQ+ entrepreneur to grow their small business, from social media and a website to stalls across Delhi. Revenue grew by about 60%.',who:'CDF India',role:'Transpreneur Accelerator Programme',ini:'T',c:'#ff7a59'}
 ];
 var CERTS=[
  ['Certification','AI-Powered Marketer','Semrush Academy, 2024'],
@@ -625,15 +606,7 @@ var FAQ=[
 ];
 var NEEDS=['Full-time marketing role','Performance marketing','Organic & social growth','Content & copy','PR & positioning','Something else'];
 var DOODLES=['heart','mega','chart','play','at','hash','bell','chat','eye','target','share','heart','chart','play'];
-var NARR=[
- "Hi, I'm Rimjhim Rana, a marketer who likes early-stage chaos. This is my story, from grey film to full colour.",
- "It began at Gargi College, University of Delhi, where I studied Physical Science with Chemistry. I ran social media for Zenith Association, and at CDF Gargi I was PR Head and led marketing and outreach for more than ten small businesses.",
- "Then came real work. At Tripple One Solution, a study of five market players helped reposition a campaign and lifted engagement by about twenty percent. At Clarity App, I helped new users get started and stay. At Quale Infotech, I worked as a business analyst on AI automation projects.",
- "At Droneverse Aviation, I built marketing from zero as Senior Executive. With organic content, LinkedIn grew from three and a half thousand to ten thousand followers, and Instagram from twelve hundred to five thousand. On Meta Ads, I cut the cost per lead by sixty percent and brought in more than thirteen hundred leads, at a three point three times return on ad spend.",
- "These are the tools I reach for, and the skills and certificates behind them.",
- "In a crowd of good marketers, I want to be the one who makes people look. Let's build something worth noticing."
-];
-var NARR_IDS=['top','about','journey','results','tools','contact'];
+
 </script>
 <script>
 (function(){
@@ -646,11 +619,18 @@ var ICON='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="
 // ---------- contact details, socials, photos ----------
 $$('.js-mail').forEach(function(a){a.href='mailto:'+ME.email;a.textContent=ME.email});
 $$('.js-resume').forEach(function(a){a.href=ME.resume});
+// resume links open the PDF in a new tab and also save a copy. Opened from disk (file://) browsers
+// ignore the download attribute and navigate instead, so the copy is fetched as a blob, online only.
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.js-resume');if(!a)return;
+  e.preventDefault();window.open(ME.resume,'_blank','noopener');
+  if(!/^https?:$/.test(location.protocol))return;
+  fetch(ME.resume).then(function(r){return r.blob()}).then(function(b){var u=URL.createObjectURL(b),d=document.createElement('a');
+    d.href=u;d.download='Rimjhim Rana Resume.pdf';document.body.appendChild(d);d.click();document.body.removeChild(d);setTimeout(function(){URL.revokeObjectURL(u)},4000)})});
 $$('.js-social').forEach(function(s){s.innerHTML=
   '<a href="'+esc(ME.social.linkedin)+'" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#s-in"/></svg></a>'+
   '<a href="'+esc(ME.social.instagram)+'" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#s-ig"/></svg></a>'+
   '<a href="mailto:'+esc(ME.email)+'" aria-label="Email"><svg><use href="#s-mail"/></svg></a>'+
-  '<a href="'+esc(ME.resume)+'" target="_blank" rel="noopener" aria-label="Resume"><svg><use href="#s-cv"/></svg></a>'});
+  '<a class="js-resume" href="'+esc(ME.resume)+'" target="_blank" rel="noopener" aria-label="Resume"><svg><use href="#s-cv"/></svg></a>'});
 $('#yr').textContent=new Date().getFullYear();
 
 $$('[data-photo]').forEach(function(el){var src=PHOTOS[el.dataset.photo]||'',alt=esc(el.dataset.alt||'');
@@ -756,7 +736,7 @@ function Ring(stage,ring,html,o){
 (function(){var st=$('#careerStage'),n=CAREER.length,cur=0,x0=null;
   var cards=CAREER.map(function(c){var d=document.createElement('article');d.className='jcard';
     d.innerHTML='<div class="jtx"><span class="date">'+esc(c.d)+'</span><h3>'+esc(c.t)+'</h3><div class="role">'+esc(c.r)+'</div><p>'+esc(c.p)+'</p><div class="big">'+esc(c.big)+'<small>'+esc(c.sm)+'</small></div><div class="jbar"><i></i></div></div>'+
-      '<div class="ph jph">'+(c.img?'<img src="'+esc(c.img)+'" alt="'+esc(c.t)+'"'+(c.fit?' style="object-fit:'+esc(c.fit)+'"':'')+'>':'<span class="empty">'+ICON+'Add photo</span>')+'</div>';
+      '<div class="ph jph">'+(c.img?'<img src="'+esc(c.img)+'" alt="'+esc(c.t)+'" style="'+(c.fit?'object-fit:'+esc(c.fit)+';':'')+(c.pos?'object-position:'+esc(c.pos):'')+'">':'<span class="empty">'+ICON+'Add photo</span>')+'</div>';
     st.appendChild(d);return d});
   function show(){cards.forEach(function(d,i){var o=((i-cur)%n+n+n/2)%n-n/2;
     d.style.setProperty('--o',o);d.classList.toggle('on',o===0);d.classList.toggle('far',Math.abs(o)>1);d.setAttribute('aria-hidden',o!==0)})}
@@ -841,45 +821,6 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',fun
 addEventListener('load',onScroll);if(document.fonts)document.fonts.ready.then(onScroll);
 if(window.ResizeObserver)new ResizeObserver(onScroll).observe(document.body);
 
-// ---------- story player (browser voice, words light up) ----------
-var cur=0,playing=false,gen=0,muted=false,timer=null,ended=false,cap=$('#cap'),dots=$('#dots'),dock=$('#dock');
-NARR_IDS.forEach(function(id,i){var b=document.createElement('button');b.setAttribute('aria-label','Chapter '+(i+1));b.onclick=function(){start(i)};dots.appendChild(b)});
-function setDots(i){$$('#dots button').forEach(function(b,k){b.classList.toggle('on',k===i)})}
-function showCap(i){cap.innerHTML=NARR[i].split(' ').map(function(w){return '<span class="cw">'+esc(w)+'</span>'}).join(' ');return $$('.cw',cap)}
-function light(ws,k){ws.forEach(function(w,j){w.classList.toggle('on',j<=k)});var c=ws[k];if(c)cap.scrollTop=Math.max(0,c.offsetTop-cap.offsetTop-4)}
-function setBtn(){$('#pIcon').innerHTML=playing?'&#10074;&#10074;':'&#9654;';$('#pTxt').textContent=playing?'Pause':'Play my story';dock.classList.toggle('show',playing)}
-function stopAll(){gen++;clearTimeout(timer);try{speechSynthesis.cancel()}catch(e){}}
-var voices=[];
-function loadVoices(){try{voices=speechSynthesis.getVoices()}catch(e){}}
-if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
-function pickVoice(){if(!voices.length)loadVoices();
-  return voices.filter(function(x){return /en[-_]IN/i.test(x.lang)})[0]||voices.filter(function(x){return /^en/i.test(x.lang)})[0]}
-function start(i){stopAll();cur=i;ended=false;playing=true;setBtn();setDots(i);
-  document.getElementById(NARR_IDS[i]).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
-  var my=gen,ws=showCap(i),text=NARR[i],starts=[],p=0;
-  text.split(' ').forEach(function(w){starts.push(p);p+=w.length+1});
-  var done=false,gotB=false,spoke=false,hl=false;
-  function next(){if(done||my!==gen)return;done=true;
-    if(i<NARR.length-1)timer=setTimeout(function(){if(my===gen)start(i+1)},900);else{playing=false;ended=true;setBtn()}}
-  function highlight(advance){if(hl)return;hl=true;var k=0;(function f(){if(my!==gen||done)return;light(ws,k);k++;if(k>=ws.length){if(advance)timer=setTimeout(next,500);return}timer=setTimeout(f,360)})()}
-  if(muted||!('speechSynthesis' in window)){highlight(true);return}
-  try{
-    // one utterance per sentence: Chrome silently stops long utterances after ~15s
-    var parts=text.match(/[^.!?]+[.!?]*\s*/g)||[text],off=0,v=pickVoice();
-    parts.forEach(function(s,pi){var base=off;off+=s.length;
-      var u=new SpeechSynthesisUtterance(s);u.lang='en-IN';u.rate=.98;if(v)u.voice=v;
-      u.onstart=function(){spoke=true};
-      u.onboundary=function(e){if(my!==gen)return;gotB=true;var c=base+e.charIndex,k=0;for(var j=0;j<starts.length;j++){if(starts[j]<=c)k=j}light(ws,k)};
-      if(pi===parts.length-1)u.onend=function(){if(my!==gen)return;light(ws,ws.length-1);next()};
-      u.onerror=function(e){if(done||my!==gen||e.error==='interrupted'||e.error==='canceled')return;if(spoke)next();else highlight(true)};
-      speechSynthesis.speak(u)});
-    timer=setTimeout(function(){if(!gotB&&!done&&my===gen)highlight(!spoke)},2500);
-  }catch(e){highlight(true)}}
-function toggle(){if(playing){stopAll();playing=false;setBtn()}else start(ended?0:cur)}
-$('#pBtn').onclick=toggle;
-$('#storyBtn').onclick=function(){start(0)};
-$('#voiceBtn').onclick=function(){muted=!muted;this.textContent=muted?'Voice: off':'Voice: on';if(playing)start(cur)};
-addEventListener('pagehide',function(){stopAll();playing=false;setBtn()});
 })();
 </script>
 </body>
